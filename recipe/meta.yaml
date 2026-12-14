@@ -10,7 +10,7 @@ source:
   sha256: e0f7044327d8b0155bfb1d71c9a6487565433192d7b6e9b5187647878d6fdcfc
 
 build:
-  number: 0
+  number: 1
   script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
   entry_points:
     - {{ name }} = {{ name }}.gui.xrtQookStart:main
