@@ -10,8 +10,12 @@ source:
   sha256: e0f7044327d8b0155bfb1d71c9a6487565433192d7b6e9b5187647878d6fdcfc
 
 build:
-  number: 1
-  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+  number: 2
+  script:
+    - {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv  # [not (win and py == 312)]
+    # pip 26.2 bundles distlib 0.4.2, which can reject files in its own package.
+    - {{ PYTHON }} -m build --wheel --no-isolation  # [win and py == 312]
+    - {{ PYTHON }} -m installer --no-compile-bytecode dist/{{ name }}-{{ version }}-py3-none-any.whl  # [win and py == 312]
   entry_points:
     - {{ name }} = {{ name }}.gui.xrtQookStart:main
     - xrtQook = {{ name }}.gui.xrtQookStart:main
@@ -22,7 +26,9 @@ requirements:
     - {{ stdlib('c') }}  # [osx]
   host:
     - python
-    - pip
+    - pip  # [not (win and py == 312)]
+    - python-build  # [win and py == 312]
+    - python-installer  # [win and py == 312]
     - setuptools >=77
     - wheel
   run:
